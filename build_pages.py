@@ -63,13 +63,7 @@ def footer():
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 RTC DROP. All rights reserved.</span>
-      <span class="legal-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="cookie-notice.html">Cookies</a>
-        <a href="LICENSE" rel="license">Apache 2.0</a>
-        <span>v{VERSION}</span>
-      </span>
+      <span class="build-stamp">v{VERSION}</span>
     </div>
   </div>
 </footer>'''

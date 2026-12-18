@@ -30,7 +30,7 @@
 <link rel="icon" type="image/png" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=1.2.0">
+<link rel="stylesheet" href="style.css?v=1.3.0">
 
 <script type="application/ld+json">
 {
@@ -76,7 +76,6 @@
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h2m3 0h2m3 0h1"/></svg>12-digit code</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>Code rotates every 5 minutes</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>DTLS encrypted</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8l7-5 7 5"/></svg>Apache 2.0</span>
       </div>
     </div>
   </section>
@@ -173,15 +172,18 @@
             <div class="prog-sub"><span id="sendBytes">0 B</span><span id="sendProgSub"></span></div>
             <p class="status" id="sendProgStatus" role="status" aria-live="polite"></p>
 
+            <div class="mt-2"><button class="btn btn-ghost" id="cancelSendBtn2" type="button">Cancel</button></div>
+          </div>
+
+          <div id="sendChat" hidden>
             <div class="chat mt-3">
               <div class="chat-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Mini chat</div>
-              <div class="chat-log" id="chatLogSend"><div class="chat-empty">Messages appear here.</div></div>
+              <div class="chat-log" id="chatLogSend"><div class="chat-empty">Messages appear here. The chat stays open after the transfer.</div></div>
               <form class="chat-form" id="chatFormSend" autocomplete="off">
                 <input type="text" id="chatInputSend" placeholder="Write a message…" aria-label="Message">
                 <button class="btn btn-primary" type="submit">Send</button>
               </form>
             </div>
-            <div class="mt-2"><button class="btn btn-ghost" id="cancelSendBtn2" type="button">Cancel</button></div>
           </div>
 
           <div id="s-done" hidden class="center">
@@ -225,15 +227,18 @@
             <div class="prog-sub"><span id="recvBytes">0 B</span><span id="recvProgSub"></span></div>
             <p class="status" id="recvProgStatus" role="status" aria-live="polite"></p>
 
+            <div class="mt-2"><button class="btn btn-ghost" id="recvStopBtn" type="button">Stop</button></div>
+          </div>
+
+          <div id="recvChat" hidden>
             <div class="chat mt-3">
               <div class="chat-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Mini chat</div>
-              <div class="chat-log" id="chatLogRecv"><div class="chat-empty">The sender's message appears here.</div></div>
+              <div class="chat-log" id="chatLogRecv"><div class="chat-empty">The sender's message appears here. The chat stays open after the transfer.</div></div>
               <form class="chat-form" id="chatFormRecv" autocomplete="off">
                 <input type="text" id="chatInputRecv" placeholder="Write a message…" aria-label="Message">
                 <button class="btn btn-primary" type="submit">Send</button>
               </form>
             </div>
-            <div class="mt-2"><button class="btn btn-ghost" id="recvStopBtn" type="button">Stop</button></div>
           </div>
 
           <div id="r-done" hidden>
@@ -337,18 +342,12 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> RTC DROP. All rights reserved.</span>
-      <span class="legal-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="cookie-notice.html">Cookies</a>
-        <a href="LICENSE" rel="license">Apache 2.0</a>
-        <span id="appVersion">v1.2.0</span>
-      </span>
+      <span class="build-stamp" id="appVersion">v1.3.0</span>
     </div>
   </div>
 </footer>
 
 <script src="vendor/peerjs.min.js" defer></script>
-<script src="javascript.js?v=1.2.0" defer></script>
+<script src="javascript.js?v=1.3.0" defer></script>
 </body>
 </html>

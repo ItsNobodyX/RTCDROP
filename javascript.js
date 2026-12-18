@@ -9,7 +9,7 @@
 
   /* ---------------- config ---------------- */
 
-  var APP_VERSION   = '1.2.0';
+  var APP_VERSION   = '1.3.0';
   var PEER_PREFIX   = 'rtcdrop-v1-';
   var CODE_LEN      = 12;
   var CODE_TTL_MS   = 5 * 60 * 1000;   // 12-digit code valid for 5 minutes
@@ -238,6 +238,8 @@
   function showStage(which) {
     var map = { pick: el.sPick, code: el.sCode, live: el.sLive, done: el.sDone };
     Object.keys(map).forEach(function (k) { if (map[k]) map[k].hidden = (k !== which); });
+    var chat = $('#sendChat');
+    if (chat) chat.hidden = !(which === 'live' || which === 'done');
   }
 
   /* ---- tabs ---- */
@@ -763,23 +765,20 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  function wireChat(form, input, log) {
+  function wireChat(form, input, log, getConn) {
     if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var text = (input.value || '').trim();
       if (!text) return;
-      if (S.conn && S.conn.open) {
-        try { S.conn.send({ t: 'chat', text: text }); } catch (err) {}
-        addChat(log, text, 'me');
-      } else if (R.conn && R.conn.open) {
-        try { R.conn.send({ t: 'chat', text: text }); } catch (err) {}
-        addChat(log, text, 'me');
-      }
+      var conn = getConn();
+      if (!conn || !conn.open) return;
+      try { conn.send({ t: 'chat', text: text }); } catch (err) {}
+      addChat(log, text, 'me');
       input.value = '';
     });
   }
-  wireChat(el.chatFormSend, el.chatInputSend, el.chatLogSend);
+  wireChat(el.chatFormSend, el.chatInputSend, el.chatLogSend, function () { return S.conn; });
 
   /* ---- create code ---- */
 
@@ -923,6 +922,8 @@
   function showRStage(which) {
     var map = { input: rl.sInput, wait: rl.sWait, live: rl.sLive, done: rl.sDone };
     Object.keys(map).forEach(function (k) { if (map[k]) map[k].hidden = (k !== which); });
+    var chat = $('#recvChat');
+    if (chat) chat.hidden = !(which === 'live' || which === 'done');
   }
 
   if (rl.input) {
@@ -1187,7 +1188,7 @@
     });
   }
 
-  wireChat(rl.chatForm, rl.chatInput, rl.chatLog);
+  wireChat(rl.chatForm, rl.chatInput, rl.chatLog, function () { return R.conn; });
 
   window.addEventListener('beforeunload', function () {
     R.urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });

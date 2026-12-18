@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://rtcdrop.vercel.app/sitemap.xml

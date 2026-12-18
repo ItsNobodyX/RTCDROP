@@ -2,7 +2,7 @@
    Caches the app shell so the page opens instantly and survives going offline.
    Transfers still need a live connection: bytes go device-to-device. */
 
-const VERSION = 'rtcdrop-v1.2.0';
+const VERSION = 'rtcdrop-v1.3.0';
 const SHELL = [
   './',
   'index.html',
