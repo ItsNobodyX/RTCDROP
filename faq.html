@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ, RTC DROP</title>
+<meta name="description" content="Common questions about RTC DROP: code expiry, file size, email copies, ZIP bundles, privacy, speed and troubleshooting.">
+<meta name="author" content="Kimi Technologies">
+<meta name="theme-color" content="#F3F9FF">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rtcdrop.vercel.app/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RTC DROP">
+<meta property="og:title" content="FAQ, RTC DROP">
+<meta property="og:description" content="Common questions about RTC DROP: code expiry, file size, email copies, ZIP bundles, privacy, speed and troubleshooting.">
+<meta property="og:url" content="https://rtcdrop.vercel.app/faq.html">
+<meta property="og:image" content="https://rtcdrop.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ, RTC DROP">
+<meta name="twitter:description" content="Common questions about RTC DROP: code expiry, file size, email copies, ZIP bundles, privacy, speed and troubleshooting.">
+<meta name="twitter:image" content="https://rtcdrop.vercel.app/assets/og-image.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=1.1.0">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="RTC DROP home">
+      <img src="assets/logo.png" alt="RTC DROP" width="220" height="28">
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-primary" href="index.html#app">Open app</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <div class="wrap wrap-narrow">
+      <div class="crumbs"><a href="index.html">Home</a><span>/</span>Resources / FAQ</div>
+      <span class="eyebrow"><span class="dot"></span>Resources</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Straight answers to the questions that come up most.</p>
+    </div>
+  </section>
+  <section class="prose">
+    <div class="wrap wrap-narrow">
+<div class="faq">
+<details open><summary>How long is a code valid?</summary><div class="a">Five minutes. After that the app draws a new 12-digit code. A receiver arriving with the previous code is handed the new one for 60 seconds, then the old route closes.</div></details>
+
+<details><summary>Can I get a copy of the file by email?</summary><div class="a">No. RTC DROP has no server, database or email service, everything runs between the two browsers. For an emailed copy, the receiver has to download the file and send it themselves.</div></details>
+
+<details><summary>What happens if I send more than ten files?</summary><div class="a">The app packs them into a single <code>rtcdrop-bundle.zip</code>. Links are written into <code>links.txt</code> inside the archive. Ten items or fewer travel one by one as normal.</div></details>
+
+<details><summary>Does my data reach a server?</summary><div class="a">Not the file bytes. The signalling broker sees connection metadata, IP address, timestamp and the peer id, which is your code. The payload is DTLS-encrypted and goes peer to peer.</div></details>
+
+<details><summary>What is the maximum file size?</summary><div class="a">There is no hard limit, but the receiver holds the whole file in memory. A few hundred megabytes works on a modern phone. For very large files a cloud or streaming service is the better tool.</div></details>
+
+<details><summary>Can both people be offline?</summary><div class="a">No. This is a live hand-off, not a mailbox. Both devices must be online and the sender's page must stay open.</div></details>
+
+<details><summary>Can two people receive at the same time?</summary><div class="a">No. One receiver at a time. A second caller is politely closed out.</div></details>
+
+<details><summary>The connection will not form. What now?</summary><div class="a">Read the <a href="connection-guide.html">Connection Guide</a> first. The most common cause is a corporate firewall or a symmetric NAT with no TURN server.</div></details>
+
+<details><summary>What format is a voice note?</summary><div class="a">Whatever the browser supports, <code>audio/webm</code> (Opus) on Chrome and Edge, <code>audio/mp4</code> on Safari. The receiver can play it on the page or save it.</div></details>
+
+<details><summary>Is it free?</summary><div class="a">Yes, completely free and open source under the Apache License 2.0. No ads, no tracking, no paid tier.</div></details>
+
+<details><summary>I typed the wrong code.</summary><div class="a">The app reports that no sender was found for that code. Check the digits, twelve of them, in four groups of three.</div></details>
+
+<details><summary>Where is the source code?</summary><div class="a"><a href="https://github.com/ItsNobodyX/RTCDROP" rel="noopener">github.com/ItsNobodyX/RTCDROP</a>, Apache 2.0.</div></details>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="RTC DROP home">
+          <img src="assets/logo.png" alt="RTC DROP" width="190" height="24">
+        </a>
+        <p>Drop anything, Skip the cloud. Peer-to-peer transfer, 12-digit code, zero cloud storage.</p>
+        <a class="company-mark" href="https://www.linkedin.com/company/kimi-technologies" target="_blank" rel="noopener">
+          <img src="assets/kimi-logo.png" alt="Kimi Technologies" width="22" height="19">
+          <span>A Kimi Technologies product</span>
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="transfer-files.html">Transfer File</a></li>
+          <li><a href="mini-chat-voice.html">Mini Chat &amp; Voice</a></li>
+          <li><a href="install-app.html">Install App (PWA)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="connection-guide.html">Connection Guide</a></li>
+          <li><a href="browser-support.html">Browser Support</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="report-bug.html">Report a Bug / Issue</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="acceptable-use.html">Acceptable Use</a></li>
+          <li><a href="cookie-notice.html">Cookie Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RTC DROP. All rights reserved.</span>
+      <span class="legal-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="cookie-notice.html">Cookies</a>
+        <a href="LICENSE" rel="license">Apache 2.0</a>
+        <span>v1.1.0</span>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="javascript.js?v=1.1.0" defer></script>
+</body>
+</html>
