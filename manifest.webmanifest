@@ -1,0 +1,26 @@
+{
+  "name": "RTC DROP — Drop anything, Skip the cloud",
+  "short_name": "RTC DROP",
+  "description": "Send files, photos, videos, links, messages and voice notes device-to-device with a 12-digit code. Peer-to-peer, no cloud storage.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F3F9FF",
+  "theme_color": "#F3F9FF",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Send something", "url": "./#send" },
+    { "name": "Receive something", "url": "./#receive" }
+  ]
+}
