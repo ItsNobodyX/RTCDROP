@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works — RTC DROP</title>
+<meta name="description" content="The full RTC DROP flow: the 12-digit code, PeerJS signalling, the WebRTC data channel, chunking, acknowledgements and code rotation.">
+<meta name="author" content="Kimi Technologies">
+<meta name="theme-color" content="#F3F9FF">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rtcdrop.vercel.app/how-it-works.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RTC DROP">
+<meta property="og:title" content="How It Works — RTC DROP">
+<meta property="og:description" content="The full RTC DROP flow: the 12-digit code, PeerJS signalling, the WebRTC data channel, chunking, acknowledgements and code rotation.">
+<meta property="og:url" content="https://rtcdrop.vercel.app/how-it-works.html">
+<meta property="og:image" content="https://rtcdrop.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How It Works — RTC DROP">
+<meta name="twitter:description" content="The full RTC DROP flow: the 12-digit code, PeerJS signalling, the WebRTC data channel, chunking, acknowledgements and code rotation.">
+<meta name="twitter:image" content="https://rtcdrop.vercel.app/assets/og-image.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=1.1.0">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="RTC DROP home">
+      <img src="assets/logo.png" alt="RTC DROP" width="220" height="28">
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-sm btn-primary" href="index.html#app">Open app</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <div class="wrap wrap-narrow">
+      <div class="crumbs"><a href="index.html">Home</a><span>/</span>Resources / How It Works</div>
+      <span class="eyebrow"><span class="dot"></span>Resources</span>
+      <h1>How It Works</h1>
+      <p>The 12-digit code is not a password — it is a peer address. The receiver dials that address and the bytes travel straight from device to device.</p>
+    </div>
+  </section>
+  <section class="prose">
+    <div class="wrap wrap-narrow">
+<h2>The whole flow</h2>
+<pre style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:.82rem;line-height:1.6">SENDER                                        RECEIVER
+  |                                              |
+  | 1. reserve peer id: rtcdrop-v1-482913705126  |
+  |    (the 12-digit code is the address)        |
+  |                                              |
+  | 2. shows the code  ---- call / message ----> | types it in
+  |                                              |
+  | <--------- 3. WebRTC handshake ------------->| dials the id
+  |            (PeerJS signalling broker)        |
+  |                                              |
+  | ========= 4. DTLS data channel ============> |
+  |    hello -> accept -> start -> chunks -> end |
+  |    <---------------- ack -------------------- |
+  |    ... repeated for every item ...           |
+  |    sent -> done                              |</pre>
+
+<h2>1. Reserving the code</h2>
+<p>The sender's browser draws 12 random digits with <code>crypto.getRandomValues</code> and reserves them as a peer id on the signalling network. If that id is already taken, the app draws a new one, up to six attempts.</p>
+
+<h2>2. Pairing</h2>
+<p>The receiver types the same 12 digits and their browser dials that peer id. PeerJS (the public broker at <code>0.peerjs.com</code>) only exchanges the SDP and ICE messages needed for the handshake — file bytes never pass through it.</p>
+
+<h2>3. The transfer protocol</h2>
+<p>Files are sliced into 64 KB chunks. The sender keeps at most 1 MB (16 chunks) in flight and waits for cumulative acknowledgements from the receiver, which are sent every 512 KB. That leaves real margin against the window, keeps memory flat and stops a fast sender from burying a slow link.</p>
+<table>
+  <thead><tr><th>Message</th><th>Direction</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>{t:'hello'}</code></td><td>sender → receiver</td><td>Message, item list, total bytes</td></tr>
+    <tr><td><code>{t:'accept'}</code></td><td>receiver → sender</td><td>Ready, start sending</td></tr>
+    <tr><td><code>{t:'start'}</code></td><td>sender → receiver</td><td>One item begins (name, size, mime)</td></tr>
+    <tr><td><code>ArrayBuffer</code></td><td>sender → receiver</td><td>One 64 KB chunk</td></tr>
+    <tr><td><code>{t:'ack'}</code></td><td>receiver → sender</td><td>"I have this many bytes"</td></tr>
+    <tr><td><code>{t:'end'}</code></td><td>sender → receiver</td><td>That item is complete</td></tr>
+    <tr><td><code>{t:'sent'}</code></td><td>sender → receiver</td><td>Everything has been sent</td></tr>
+    <tr><td><code>{t:'done'}</code></td><td>receiver → sender</td><td>The receiver has it</td></tr>
+    <tr><td><code>{t:'chat'}</code></td><td>both ways</td><td>Mini chat message</td></tr>
+    <tr><td><code>{t:'recode'}</code></td><td>sender → receiver</td><td>The code rotated; here is the new one</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Code rotation</h2>
+<p>A code is valid for five minutes. When the timer runs out — and no transfer is in progress, in which case rotation is postponed by 30 seconds — the sender reserves a fresh code. The previous peer stays alive for 60 seconds: anyone arriving with the old code is handed the new one and the connection closes. The receiver's app takes that code and reconnects on its own.</p>
+
+<h2>5. What the receiver keeps</h2>
+<p>The receiver joins the chunks in memory, builds a Blob and offers a download link. That Blob lives in page memory and disappears when the page closes. Nothing is written to disk automatically.</p>
+
+<h2>Can the file be emailed to me?</h2>
+<p>No. RTC DROP has no backend, database or mail service, so there is nowhere for a copy to be sent from. If you need an emailed copy, the receiver has to download the file and send it themselves.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="RTC DROP home">
+          <img src="assets/logo.png" alt="RTC DROP" width="190" height="24">
+        </a>
+        <p>Drop anything, Skip the cloud. Peer-to-peer transfer, 12-digit code, zero cloud storage.</p>
+        <a class="company-mark" href="https://www.linkedin.com/company/kimi-technologies" target="_blank" rel="noopener">
+          <img src="assets/kimi-logo.png" alt="Kimi Technologies" width="22" height="19">
+          <span>A Kimi Technologies product</span>
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="transfer-files.html">Transfer File</a></li>
+          <li><a href="mini-chat-voice.html">Mini Chat &amp; Voice</a></li>
+          <li><a href="install-app.html">Install App (PWA)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="connection-guide.html">Connection Guide</a></li>
+          <li><a href="browser-support.html">Browser Support</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="report-bug.html">Report a Bug / Issue</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="acceptable-use.html">Acceptable Use</a></li>
+          <li><a href="cookie-notice.html">Cookie Notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kimi Technologies. All rights reserved.</span>
+      <span class="legal-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="cookie-notice.html">Cookies</a>
+        <a href="LICENSE" rel="license">Apache 2.0</a>
+        <span>v1.1.0</span>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="javascript.js?v=1.1.0" defer></script>
+</body>
+</html>
